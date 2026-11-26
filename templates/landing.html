@@ -19,8 +19,28 @@
     </p>
     <div class="landing-hero__actions">
         <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-        <a href="#spending-preview" class="btn-ghost">See how it works</a>
+        <button type="button" class="btn-ghost landing-video-trigger" id="open-spendly-video" aria-haspopup="dialog">
+            See how it works
+        </button>
     </div>
+
+    <dialog class="landing-video" id="spendly-video" aria-labelledby="spendly-video-title">
+        <div class="landing-video__content">
+            <header class="landing-video__header">
+                <h2 id="spendly-video-title">See how Spendly works</h2>
+                <form method="dialog">
+                    <button type="submit" class="btn-ghost landing-video__close" autofocus>Close</button>
+                </form>
+            </header>
+            <iframe
+                title="Spendly walkthrough video"
+                data-src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </dialog>
 
     <section id="spending-preview" class="landing-hero__preview" aria-label="Example spending dashboard">
         <div class="landing-hero__dots" aria-hidden="true">
@@ -81,4 +101,27 @@
     </div>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const videoTrigger = document.getElementById('open-spendly-video');
+    const videoDialog = document.getElementById('spendly-video');
+    const videoFrame = videoDialog.querySelector('iframe');
+
+    videoTrigger.addEventListener('click', () => {
+        videoDialog.showModal();
+        videoFrame.src = videoFrame.dataset.src;
+    });
+
+    videoDialog.addEventListener('click', (event) => {
+        if (event.target === videoDialog) {
+            videoDialog.close();
+        }
+    });
+
+    videoDialog.addEventListener('close', () => {
+        videoFrame.removeAttribute('src');
+    });
+</script>
 {% endblock %}
