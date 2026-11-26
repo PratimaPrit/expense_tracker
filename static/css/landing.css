@@ -1,0 +1,199 @@
+.landing-hero {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 56px 24px 52px;
+    text-align: center;
+}
+
+.landing-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+}
+
+.landing-hero__badge::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.landing-hero__title {
+    margin: 32px 0 20px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 6.25vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+}
+
+.landing-hero__title span {
+    display: table;
+    margin-inline: auto;
+    background: linear-gradient(transparent 16%, var(--accent-light) 16%, var(--accent-light) 94%, transparent 94%);
+}
+
+.landing-hero__title span + span {
+    color: var(--accent);
+}
+
+.landing-hero__summary {
+    max-width: 490px;
+    margin-inline: auto;
+    color: var(--ink-muted);
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.landing-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 36px;
+}
+
+.landing-hero__actions a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.landing-hero__preview {
+    max-width: 692px;
+    margin: 50px auto 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--paper-warm);
+    text-align: left;
+    scroll-margin-top: 76px;
+}
+
+.landing-hero__dots {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+.landing-hero__dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--danger-light);
+}
+
+.landing-hero__dots span:nth-child(2) { background: var(--accent-2); }
+.landing-hero__dots span:nth-child(3) { background: var(--accent); }
+
+.landing-hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--ink-muted);
+    font-size: 13px;
+}
+
+.landing-hero__stats > div,
+.landing-hero__breakdown {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--paper-card);
+}
+
+.landing-hero__stats > div {
+    padding: 14px 18px;
+}
+
+.landing-hero__amount {
+    margin: 1px 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.landing-hero__increase { color: var(--danger); }
+.landing-hero__remaining { color: var(--accent); }
+
+.landing-hero__breakdown {
+    display: grid;
+    gap: 7px;
+    padding: 13px 18px;
+    list-style: none;
+    font-size: 14px;
+}
+
+.landing-hero__breakdown li {
+    display: grid;
+    grid-template-columns: 49px 1fr;
+    align-items: center;
+    gap: 13px;
+    text-align: center;
+    --bar-color: var(--accent-2);
+    --bar-width: 72%;
+}
+
+.landing-hero__breakdown li:nth-child(2) {
+    --bar-color: var(--accent);
+    --bar-width: 48%;
+}
+
+.landing-hero__breakdown li:nth-child(3) {
+    --bar-color: var(--ink-muted);
+    --bar-width: 38%;
+}
+
+.landing-hero__breakdown li span {
+    height: 9px;
+    border-radius: 999px;
+    background: var(--border-soft);
+}
+
+.landing-hero__breakdown li span::before {
+    content: "";
+    display: block;
+    width: var(--bar-width);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--bar-color);
+}
+
+@media (max-width: 540px) {
+    .landing-hero {
+        padding: 40px 16px;
+    }
+
+    .landing-hero__summary {
+        font-size: 17px;
+    }
+
+    .landing-hero__preview {
+        margin-top: 36px;
+        padding: 12px;
+    }
+
+    .landing-hero__stats {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    .landing-hero__stats > div {
+        padding: 9px 6px;
+    }
+
+    .landing-hero__amount {
+        font-size: clamp(14px, 5vw, 24px);
+    }
+}
